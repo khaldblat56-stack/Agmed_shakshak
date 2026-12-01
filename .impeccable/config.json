@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T09:01:01.690Z",
+        "reason": "agent: REC light in the viewfinder hero beside a live running timecode; pre-existing camera motif, off under reduced motion"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T09:01:01.707Z",
+        "reason": "agent: false positive; .shot/.reel/.tl/.ct pad 20-72px via clamp() or inset HUD 26px, checked in rendered desktop and mobile screenshots"
+      }
+    ]
+  }
+}
