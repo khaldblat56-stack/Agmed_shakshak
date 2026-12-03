@@ -4,8 +4,35 @@
 <meta charset="utf-8">
 <script>{const h=document.documentElement;h.classList.add("js");setTimeout(()=>h.classList.add("go"),1500);try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")h.dataset.theme=t}catch(e){}h.classList.toggle("is-dark",h.dataset.theme?h.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches)}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أحمد شكشك · فيديو بالذكاء الاصطناعي</title>
-<meta name="description" content="معرض أعمال أحمد شكشك، صانع فيديو بالذكاء الاصطناعي: إعلانات، أعمال موسيقية، وأعمال سينمائية.">
+<title>أحمد شكشك · صانع فيديو وإعلانات بالذكاء الاصطناعي</title>
+<meta name="description" content="معرض أعمال أحمد شكشك، صانع فيديو بالذكاء الاصطناعي: إعلانات تجارية، فيديوهات موسيقية، أعمال سينمائية ونماذج آدفليكس. من الفكرة والسيناريو إلى المونتاج ومزامنة الشفاه.">
+<meta name="author" content="أحمد شكشك">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0e12" media="(prefers-color-scheme: dark)">
+<!-- Social preview. Once the site has its address, put the full https:// URL in og:url
+     and in front of og.jpg (WhatsApp and Facebook ignore relative image paths), and add
+     <link rel="canonical" href="https://…/"> -->
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="أحمد شكشك">
+<meta property="og:title" content="أحمد شكشك · صانع فيديو وإعلانات بالذكاء الاصطناعي">
+<meta property="og:description" content="إعلانات، فيديوهات موسيقية وأعمال سينمائية مصنوعة بالذكاء الاصطناعي، من الفكرة إلى الشاشة.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="أحمد شكشك · فيديو وإعلانات بالذكاء الاصطناعي">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أحمد شكشك · صانع فيديو وإعلانات بالذكاء الاصطناعي">
+<meta name="twitter:description" content="إعلانات، فيديوهات موسيقية وأعمال سينمائية مصنوعة بالذكاء الاصطناعي، من الفكرة إلى الشاشة.">
+<meta name="twitter:image" content="og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"أحمد شكشك",
+ "jobTitle":"صانع فيديو وإعلانات بالذكاء الاصطناعي","image":"hero-dark.webp",
+ "description":"صانع فيديو بالذكاء الاصطناعي: إعلانات تجارية، فيديوهات موسيقية وأعمال سينمائية.",
+ "knowsAbout":["فيديو بالذكاء الاصطناعي","إعلانات","كتابة السيناريو","المونتاج","مزامنة الشفاه","AI video","AI advertising"],
+ "knowsLanguage":"ar"}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -126,11 +153,11 @@ section{padding-block:clamp(64px,9vw,120px)}
 .w{display:grid;gap:12px;align-content:start;text-decoration:none}
 .po{position:relative;display:block;aspect-ratio:9/16;border-radius:20px;overflow:hidden;color:#fff;background:var(--g);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .po>*{position:absolute}
-.po .pst,.po video{inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform 1.2s var(--ease)}
+.po .pst,.po .mv{inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform 1.2s var(--ease)}
 .po.ok .pst{opacity:1}
-.po.wide{background:var(--night)}.po.wide .pst,.po.wide video{object-fit:contain}
-.po video{z-index:1}
-.po.playing video{opacity:1}
+.po.wide{background:var(--night)}.po.wide .pst,.po.wide .mv{object-fit:contain}
+.po .mv{z-index:1}
+.po.playing .mv{opacity:1}
 .po::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(rgba(0,0,0,.35),transparent 18%,transparent 50%,rgba(0,0,0,.78))}
 .po .ix{z-index:3;top:14px;inset-inline-start:16px;font:600 .74rem ui-monospace,Menlo,monospace;letter-spacing:.06em;opacity:.85;direction:ltr}
 .po .mono{inset:0;display:grid;place-items:center;font:800 clamp(4rem,9vw,6.4rem)/1 var(--d);opacity:.16}
@@ -309,10 +336,11 @@ const SHOWREEL = "";      // file name of the showreel video once it is added be
 const CATS = [
   {k:"ad", n:"أعمال إعلانية", g:["#ff6a3d","#b3122e"]},
   {k:"mu", n:"أعمال موسيقية", g:["#6c4bff","#1c1250"]},
-  {k:"ci", n:"أعمال سينمائية", g:["#2b7a78","#0b1d24"]}
+  {k:"ci", n:"أعمال سينمائية", g:["#2b7a78","#0b1d24"]},
+  {k:"af", n:"نماذج آدفليكس", g:["#2f6bff","#0b1440"]}
 ];
 // d = Google Drive file id · t = title · s = description (Ahmed adds these)
-// Poster + hover clip live in media/<d>.webp and media/<d>.mp4. A new work without them falls back
+// Poster + hover clip live in media/<d>.webp and media/<d>-clip.webp (animated). A new work without them falls back
 // to Drive's own thumbnail, then to the category colour.
 const WORKS = [
   {c:"ad", d:"11saWlwlb2-w2FhWrnstIwwC3GQbR3HVp", t:"رميش", s:""},
@@ -321,19 +349,41 @@ const WORKS = [
   {c:"ad", d:"1PG449dTcW67RFCsRxE0na8j-jznai7tD", t:"أوكسي سوفت", s:""},
   {c:"ad", d:"1Rkp-ahLs5-EnotZBuQ27jOIn5d_6-C9T", t:"لافندر جل · لمعان الندى", s:""},
   {c:"ad", d:"1GNNGJNXlAyLuMdqjH8pTadI5SrvUwvAK", t:"لافندر جيلي · إشراقة ثقة", s:""},
+  {c:"ad", d:"1nyApA_M0BurEuIWbvBw5zaGL2QpngFPR", t:"لافندر جيلي", s:""},
+  {c:"ad", d:"1H7hdtLYsd9ZhS3sOqTXCSj0YKhZndJbT", t:"رميش · لوغو متحرك", s:""},
   {c:"ad", d:"1OI-WHCQm2qrzWQUrcBnEjMHTOk3sO06I", t:"د. هيثم عوض", s:""},
   {c:"ad", d:"1uma-XHjhw6CtR67ZjfqroElR5YuMdS_x", t:"AdFlex · صور توقف التمرير", s:"إعلان لمنصّة أدوات إبداعية بالذكاء الاصطناعي."},
   {c:"ad", d:"1yeAje50JgxYGAnP6CckZ-2O66RryWGjd", t:"AdFlex · كل الأدوات في مكان واحد", s:"لماذا تدفع لعدة اشتراكات؟ كل أدوات الذكاء الاصطناعي في منصّة واحدة."},
   {c:"mu", d:"1HtRt7QEmSMDMfus8J2jIZ4CDTnMIbJID", t:"فيروز · القمر", s:""},
   {c:"mu", d:"1uTw6GfAFDH4lfD5K0IdQkexEZmxUWhsT", t:"وائل كفوري", s:""},
   {c:"mu", d:"1tuXguourlFGrUK0_5J251m6oxmPUj5wG", t:"عباسط وويزو · أروح فين", s:""},
+  {c:"mu", d:"1A10TWjdBcqJo1x1nS7Tw2AWa1ljdHhsh", t:"إليسا · لو تقابلنا", s:""},
+  {c:"mu", d:"10yfZEgQQiZZixJxGjVVtd295vNDOjcxH", t:"أنغام", s:""},
+  {c:"mu", d:"1mY2lEtT1URP4rlFanKtb1xnScL0Ss9pO", t:"إيه يعني؟", s:""},
+  {c:"mu", d:"18f_rbdaI3WMCXqKC84Wur_0jsTBJZcJm", t:"جورج وسوف · ٣ أفاتار", s:""},
+  {c:"mu", d:"1qSQIRHwBNBKMfaLE0URhLYg5CF_4woEd", t:"شعبولا · أبطل السجاير", s:""},
+  {c:"mu", d:"1pAPFNaFp2BMnwPAeNcGhabqi74bBOew-", t:"عاصي الحلاني", s:""},
+  {c:"mu", d:"1zd6ivwATSq_aORERSpiUXbxcZR2xZova", t:"عباسط وويزو · أروح فين ٢", s:""},
+  {c:"mu", d:"1nrx9Nm8IW-XdrOaPdcx3g3BKMZ4wZQsl", t:"نادين الخطيب · يا دنيا سلام", s:""},
+  {c:"mu", d:"1hzXQ0gf54h1ynINuKgBDlN6YTH2rXn-D", t:"نجوى كرم وملحم زين", s:""},
   {c:"ci", d:"1eBQFeCTrigjqkW2cB5iBgutdBFiAF80A", t:"Basementers · ١", s:""},
   {c:"ci", d:"1TXyuwTuLVmo1fYT7JvZezvKzeLFYy2UI", t:"Basementers · ٢", s:""},
   {c:"ci", d:"1YDCpU1PAU_wi_5n2I_6PpOQ_9ujegYDg", t:"CHERRY", s:""},
   {c:"ci", d:"1Wh8VkUkGdSKcJHGVYs5A7cU85OxoFVPO", t:"السعودية", s:""},
   {c:"ci", d:"1QDmPi73arom4Pm5AYOF-qNeMWEDcIecz", t:"مشهد ٠٩١٩", s:""},
   {c:"ci", d:"1kq9ivRDdA_M06yzpRdTAcEFRnEwU5G3-", t:"مشهد ٠٩٢١", s:""},
-  {c:"ci", d:"1QZE3lcJx_mnTbDbd118lGXHwEoC3rUiy", t:"مشهد ١١٢١", s:""}
+  {c:"ci", d:"1QZE3lcJx_mnTbDbd118lGXHwEoC3rUiy", t:"مشهد ١١٢١", s:""},
+  {c:"af", d:"1UACU6H4F2CHyB3BUba4WmtMMj3q43yMz", t:"أم كلثوم · وصفولي الصبر", s:""},
+  {c:"af", d:"1zuESmxVUSz0JRX8LqSJrK3fx303vm413", t:"SpongeBob", s:""},
+  {c:"af", d:"1ixK4sWiIf8mj7SLYXw1rGvCZuw4WUKvA", t:"راعي الخيال في المنطقة", s:""},
+  {c:"af", d:"1PJETzJ6Z68TjfUUD-CuIF47Qr6QuHcAO", t:"ميسي في طاش ما طاش", s:""},
+  {c:"af", d:"1nxMl8annDSi5f15gAFsDro9NybLjpILh", t:"عرض لفترة محدودة · الاشتراك بالنص", s:""},
+  {c:"af", d:"1f2AqCElDMfXTrOQmj9ApuCePQxNUV3DM", t:"Gemini Omni", s:""},
+  {c:"af", d:"1CIIVfcLbvranzl-80kLk7SuxK1Nw6O4c", t:"Helicopter", s:""},
+  {c:"af", d:"132rF6Fblvl1iu8LiOchg-A0-1N_6LjBj", t:"Seedance · Flawless perfection", s:""},
+  {c:"af", d:"1GRlmNQYynX0mrqwQNb2KnnUyqLD9r2hB", t:"سنقضي على جميع المنافسين", s:""},
+  {c:"af", d:"14H88cWVOCEWqIKoTY36c4RvYG6aI_RS2", t:"عيد الأضحى المبارك ٢٠٢٦", s:""},
+  {c:"af", d:"14JyLFezJIIs-TwtT8MTeM6IMiSPBZVV7", t:"STORY", s:""}
 ];
 const STEPS = [
   {t:"تطوير الفكرة", s:"من هدف العميل إلى فكرة واضحة تُروى في ثوانٍ."},
@@ -438,24 +488,23 @@ const io = new IntersectionObserver(es => {
   });
   if (!grid.querySelector(".w.pre")) shown = true;
 }, {rootMargin: "0px 0px -8% 0px"});
-// hover / focus plays the work's own clip, muted, from the poster frame
+// hover / focus plays the work's own clip (an animated WebP) over the poster frame
 const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce;
 const startClip = w => {
-  const po = w.querySelector(".po"); let v = po.querySelector("video");
+  const po = w.querySelector(".po"), src = `media/${w.dataset.d}-clip.webp`; let v = po.querySelector(".mv");
   if (!v) {
-    v = document.createElement("video");
-    Object.assign(v, {muted: true, loop: true, playsInline: true, preload: "auto"});
+    v = document.createElement("img");
+    Object.assign(v, {className: "mv", alt: "", decoding: "async"});
     v.setAttribute("aria-hidden", "true");
-    v.addEventListener("playing", () => { if (po.dataset.on) po.classList.add("playing"); });
+    v.addEventListener("load", () => { if (po.dataset.on) po.classList.add("playing"); });
     v.addEventListener("error", () => v.remove());
-    v.src = `media/${w.dataset.d}.mp4`;
     const pst = po.querySelector(".pst"); pst ? pst.after(v) : po.prepend(v);
   }
-  po.dataset.on = 1; v.currentTime = 0; v.play().catch(() => {});
+  po.dataset.on = 1;
+  v.removeAttribute("src"); v.src = src; // re-setting the source restarts the animation from its first frame
 };
 const stopClip = w => {
-  const po = w.querySelector(".po"), v = po.querySelector("video"); delete po.dataset.on;
-  po.classList.remove("playing"); if (v) setTimeout(() => { if (!po.dataset.on) v.pause(); }, 500);
+  const po = w.querySelector(".po"); delete po.dataset.on; po.classList.remove("playing");
 };
 if (canHover) {
   grid.addEventListener("pointerover", e => { const w = e.target.closest(".w"); if (w && !w.contains(e.relatedTarget)) startClip(w); });
